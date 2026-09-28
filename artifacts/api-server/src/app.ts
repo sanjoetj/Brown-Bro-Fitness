@@ -1,10 +1,12 @@
-import express, { type Express } from "express";
-import cors from "cors";
+import express, { type ErrorRequestHandler, type Express } from "express";
 import pinoHttp from "pino-http";
 import router from "./routes";
 import { logger } from "./lib/logger";
+import { sameOriginJsonWrites } from "./middlewares/security";
 
 const app: Express = express();
+// The API sits behind the workspace's shared reverse proxy.
+app.set("trust proxy", 1);
 
 app.use(
   pinoHttp({
@@ -25,10 +27,14 @@ app.use(
     },
   }),
 );
-app.use(cors());
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(sameOriginJsonWrites);
 
 app.use("/api", router);
+const safeErrorHandler: ErrorRequestHandler = (error, req, res, _next) => {
+  req.log.error({ err: error }, "API request failed");
+  res.status(500).json({ error: "Internal server error" });
+};
+app.use(safeErrorHandler);
 
 export default app;

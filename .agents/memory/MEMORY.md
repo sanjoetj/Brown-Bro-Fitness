@@ -1,0 +1,1 @@
+- [Member code recovery boundary](member-code-recovery.md) — Email identifies a member but is not verified; lost codes need a verified recovery channel.

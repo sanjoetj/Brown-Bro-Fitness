@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Link, Route, Router as WouterRouter, Switch, useLocation } from 'wouter';
 import { FitnessProvider, useFitness } from './hooks/use-fitness';
 import { Shell } from './components/Shell';
+import AccountPage from './pages/Account';
 import Onboarding from './pages/Onboarding';
 import Today from './pages/Today';
 import Plan from './pages/Plan';
@@ -10,24 +11,38 @@ import Progress from './pages/Progress';
 import Profile from './pages/Profile';
 
 function Home() {
-  const {preferences} = useFitness();
+  const {account,preferences} = useFitness();
   const [,navigate] = useLocation();
-  useEffect(()=>{if(preferences)navigate('/today');},[preferences,navigate]);
-  return preferences ? null : <Onboarding/>;
+  useEffect(()=>{
+    if(!account) navigate('/account');
+    else if(preferences) navigate('/today');
+  },[account,preferences,navigate]);
+  return account && !preferences ? <Onboarding/> : null;
 }
 function Protected({children}:{children:ReactNode}) {
-  const {preferences} = useFitness();
+  const {account,preferences} = useFitness();
   const [,navigate] = useLocation();
-  useEffect(()=>{if(!preferences)navigate('/');},[preferences,navigate]);
-  return preferences ? <Shell>{children}</Shell> : null;
+  useEffect(()=>{
+    if(!account) navigate('/account');
+    else if(!preferences) navigate('/');
+  },[account,preferences,navigate]);
+  return account && preferences ? <Shell>{children}</Shell> : null;
+}
+function AccountRoute() {
+  const {account,legacyAvailable,register,login,importLegacy} = useFitness();
+  return <AccountPage account={account} legacyAvailable={legacyAvailable} register={register} login={login} importLegacy={importLegacy}/>;
 }
 function NotFound() {
-  const {preferences} = useFitness();
-  return <div className="onboard-wrap" style={{gridTemplateColumns:'1fr',minHeight:'100dvh'}}><div style={{margin:'auto',padding:30,textAlign:'center'}}><span className="eyebrow">WRONG TURN, GOOD COMPANY</span><h1 style={{marginTop:15}}>This page took a rest day.</h1><p style={{color:'var(--sub)',marginBottom:25}}>No worries. Let's get you back on track.</p><Link href={preferences?'/today':'/'} className="button rust" data-testid="link-back-home"><ArrowLeft size={17}/> Back to the good stuff</Link></div></div>;
+  const {account,preferences} = useFitness();
+  return <div className="onboard-wrap" style={{gridTemplateColumns:'1fr',minHeight:'100dvh'}}><div style={{margin:'auto',padding:30,textAlign:'center'}}><span className="eyebrow">WRONG TURN, GOOD COMPANY</span><h1 style={{marginTop:15}}>This page took a rest day.</h1><p style={{color:'var(--sub)',marginBottom:25}}>No worries. Let's get you back on track.</p><Link href={!account?'/account':preferences?'/today':'/'} className="button rust" data-testid="link-back-home"><ArrowLeft size={17}/> Back to the good stuff</Link></div></div>;
 }
 function Routes() {
+  const {loading,loadError,retryLoad} = useFitness();
+  if(loading) return <div className="onboard-wrap" style={{display:'grid',placeItems:'center',minHeight:'100dvh'}} role="status"><p>Getting your space ready…</p></div>;
+  if(loadError) return <div className="onboard-wrap" style={{display:'grid',placeItems:'center',minHeight:'100dvh'}}><div className="card" style={{maxWidth:440,margin:20,textAlign:'center'}}><h2>We couldn't load your account.</h2><p>{loadError}</p><button className="button rust" onClick={()=>void retryLoad()}>Try again</button></div></div>;
   return <Switch>
     <Route path="/" component={Home}/>
+    <Route path="/account" component={AccountRoute}/>
     <Route path="/today">{<Protected><Today/></Protected>}</Route>
     <Route path="/plan">{<Protected><Plan/></Protected>}</Route>
     <Route path="/progress">{<Protected><Progress/></Protected>}</Route>

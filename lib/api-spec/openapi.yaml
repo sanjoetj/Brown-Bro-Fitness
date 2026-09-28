@@ -10,13 +10,16 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Member authentication
+  - name: fitness
+    description: Per-member fitness data
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +27,441 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Create a member account and reusable access code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterInput"
+      responses:
+        "201":
+          description: Account created; the access code is returned once
+          headers:
+            Set-Cookie:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberWithCode"
+        "400": { description: Invalid request }
+        "409": { description: Account already exists }
+        "429": { description: Too many requests }
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Authenticate with email and reusable member code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Authenticated
+          headers:
+            Set-Cookie:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Member"
+        "400": { description: Invalid request }
+        "401": { description: Invalid credentials }
+        "429": { description: Too many requests }
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get the authenticated member
+      responses:
+        "200":
+          description: Current member
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Member"
+        "401": { description: Not authenticated }
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Revoke the current session
+      parameters:
+        - $ref: "#/components/parameters/MemberId"
+      responses:
+        "204": { description: Session revoked }
+        "401": { description: Not authenticated }
+        "409":
+          description: Cookie account differs from the member context
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountChangedError"
+  /auth/rotate-code:
+    post:
+      operationId: rotateCode
+      tags: [auth]
+      summary: Rotate the reusable access code and revoke other sessions
+      parameters:
+        - $ref: "#/components/parameters/MemberId"
+      responses:
+        "200":
+          description: New code returned once
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberWithCode"
+        "401": { description: Not authenticated }
+        "409":
+          description: Cookie account differs from the member context
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountChangedError"
+  /fitness/state:
+    get:
+      operationId: getFitnessState
+      tags: [fitness]
+      summary: Get the member fitness state
+      responses:
+        "200":
+          description: Fitness state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FitnessState"
+        "401": { description: Not authenticated }
+    delete:
+      operationId: deleteFitnessState
+      tags: [fitness]
+      summary: Clear fitness data while retaining the member account
+      parameters:
+        - $ref: "#/components/parameters/MemberId"
+      responses:
+        "200":
+          description: Empty fitness state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FitnessState"
+        "401": { description: Not authenticated }
+        "409":
+          description: Cookie account differs from the member context
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountChangedError"
+  /fitness/preferences:
+    put:
+      operationId: putFitnessPreferences
+      tags: [fitness]
+      summary: Save preferences and clear any active workout session
+      parameters:
+        - $ref: "#/components/parameters/MemberId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Preferences"
+      responses:
+        "200":
+          description: Updated fitness state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FitnessState"
+        "400": { description: Invalid request }
+        "401": { description: Not authenticated }
+        "409":
+          description: Cookie account differs from the member context
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountChangedError"
+  /fitness/session:
+    put:
+      operationId: putFitnessSession
+      tags: [fitness]
+      summary: Save the active workout session
+      parameters:
+        - $ref: "#/components/parameters/MemberId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SessionInput"
+      responses:
+        "200":
+          description: Updated fitness state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FitnessState"
+        "400": { description: Invalid request }
+        "401": { description: Not authenticated }
+        "409":
+          description: Account or workout revision changed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionMutationError"
+    delete:
+      operationId: deleteFitnessSession
+      tags: [fitness]
+      summary: Clear the active workout session
+      parameters:
+        - $ref: "#/components/parameters/MemberId"
+        - $ref: "#/components/parameters/SessionRevision"
+      responses:
+        "200":
+          description: Updated fitness state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FitnessState"
+        "401": { description: Not authenticated }
+        "409":
+          description: Account or workout revision changed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionMutationError"
+  /fitness/complete:
+    post:
+      operationId: completeWorkout
+      tags: [fitness]
+      summary: Idempotently log a completed workout and clear session
+      parameters:
+        - $ref: "#/components/parameters/MemberId"
+        - $ref: "#/components/parameters/SessionRevision"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Completion"
+      responses:
+        "200":
+          description: Updated fitness state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FitnessState"
+        "400": { description: Invalid request }
+        "401": { description: Not authenticated }
+        "409":
+          description: Account or workout revision changed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionMutationError"
+  /fitness/import:
+    post:
+      operationId: importFitnessState
+      tags: [fitness]
+      summary: Import fitness data only into an empty account
+      parameters:
+        - $ref: "#/components/parameters/MemberId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FitnessStateInput"
+      responses:
+        "200":
+          description: Imported fitness state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FitnessState"
+        "400": { description: Invalid request }
+        "401": { description: Not authenticated }
+        "409":
+          description: Account changed or fitness data is not empty
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImportFitnessError"
 components:
+  parameters:
+    MemberId:
+      name: X-BBF-Member-Id
+      in: header
+      required: true
+      description: Authenticated member context; must match the current cookie session.
+      schema:
+        type: string
+        format: uuid
+    SessionRevision:
+      name: X-BBF-Session-Revision
+      in: header
+      required: true
+      description: Revision of the active workout session being mutated.
+      schema:
+        type: integer
+        minimum: 1
   schemas:
     HealthStatus:
       type: object
       properties:
         status:
           type: string
-      required:
-        - status
-
+      required: [status]
+    Member:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+      required: [id, email]
+    MemberWithCode:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        code: { type: string, minLength: 20 }
+      required: [id, email, code]
+    RegisterInput:
+      type: object
+      additionalProperties: false
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+      required: [email]
+    LoginInput:
+      type: object
+      additionalProperties: false
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        code: { type: string, minLength: 20, maxLength: 128 }
+      required: [email, code]
+    Goal:
+      type: string
+      enum: [strength, energy, endurance, balanced]
+    Experience:
+      type: string
+      enum: [beginner, intermediate, advanced]
+    Equipment:
+      type: string
+      enum: [bodyweight, dumbbells, gym]
+    Preferences:
+      type: object
+      additionalProperties: false
+      properties:
+        name: { type: string }
+        goal: { $ref: "#/components/schemas/Goal" }
+        experience: { $ref: "#/components/schemas/Experience" }
+        equipment: { $ref: "#/components/schemas/Equipment" }
+        days: { type: integer, minimum: 2, maximum: 6 }
+        length: { type: integer, minimum: 1, maximum: 180 }
+      required: [name, goal, experience, equipment, days, length]
+    Completion:
+      type: object
+      additionalProperties: false
+      properties:
+        id: { type: string, minLength: 1 }
+        date: { type: string, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+        day: { type: integer, minimum: 0, maximum: 6 }
+        title: { type: string }
+        duration: { type: integer, minimum: 0 }
+        sets: { type: integer, minimum: 0 }
+      required: [id, date, day, title, duration, sets]
+    Session:
+      type: object
+      additionalProperties: false
+      properties:
+        key: { type: string }
+        exercise: { type: integer, minimum: 0 }
+        completedSets:
+          type: array
+          items: { type: string }
+        startedAt: { type: integer, minimum: 0 }
+        revision: { type: integer, minimum: 1 }
+      required: [key, exercise, completedSets, startedAt, revision]
+    FitnessState:
+      type: object
+      additionalProperties: false
+      properties:
+        preferences:
+          anyOf:
+            - $ref: "#/components/schemas/Preferences"
+            - type: "null"
+        history:
+          type: array
+          items: { $ref: "#/components/schemas/Completion" }
+        session:
+          anyOf:
+            - $ref: "#/components/schemas/Session"
+            - type: "null"
+      required: [preferences, history, session]
+    SessionInput:
+      type: object
+      additionalProperties: false
+      properties:
+        key: { type: string }
+        exercise: { type: integer, minimum: 0 }
+        completedSets:
+          type: array
+          items: { type: string }
+        startedAt: { type: integer, minimum: 0 }
+        revision: { type: integer, minimum: 1 }
+      required: [key, exercise, completedSets, startedAt]
+    FitnessStateInput:
+      type: object
+      additionalProperties: false
+      properties:
+        preferences:
+          anyOf:
+            - $ref: "#/components/schemas/Preferences"
+            - type: "null"
+        history:
+          type: array
+          items: { $ref: "#/components/schemas/Completion" }
+        session:
+          anyOf:
+            - $ref: "#/components/schemas/SessionInput"
+            - type: "null"
+      required: [preferences, history, session]
+    AccountChangedError:
+      type: object
+      properties:
+        error:
+          type: string
+          const: Account changed in another tab. Reload to continue.
+        code:
+          type: string
+          const: ACCOUNT_CHANGED
+      required: [error, code]
+    SessionChangedError:
+      type: object
+      properties:
+        error:
+          type: string
+          const: Workout changed on another device. Reload and try again.
+        code:
+          type: string
+          const: SESSION_CHANGED
+      required: [error, code]
+    ImportFitnessConflict:
+      type: object
+      properties:
+        error:
+          type: string
+          const: Fitness data already exists for this account
+      required: [error]
+    SessionMutationError:
+      anyOf:
+        - $ref: "#/components/schemas/AccountChangedError"
+        - $ref: "#/components/schemas/SessionChangedError"
+    ImportFitnessError:
+      anyOf:
+        - $ref: "#/components/schemas/AccountChangedError"
+        - $ref: "#/components/schemas/ImportFitnessConflict"

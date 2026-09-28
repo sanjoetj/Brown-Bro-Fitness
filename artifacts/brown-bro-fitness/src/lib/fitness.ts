@@ -5,7 +5,7 @@ export type Preferences = { name: string; goal: Goal; experience: Experience; eq
 export type Exercise = { name: string; reps: string; description: string; cue: string; sets: number; rest: number };
 export type Workout = { title: string; focus: string; duration: number; exercises: Exercise[]; day: number };
 export type Completion = { id: string; date: string; day: number; title: string; duration: number; sets: number };
-export type Session = { key: string; exercise: number; completedSets: string[]; startedAt: number };
+export type Session = { key: string; exercise: number; completedSets: string[]; startedAt: number; revision?: number };
 export type FitnessData = { preferences: Preferences | null; history: Completion[]; session: Session | null };
 
 export const DEFAULT_PREFERENCES: Preferences = { name: '', goal: 'strength', experience: 'beginner', equipment: 'bodyweight', days: 3, length: 30 };
