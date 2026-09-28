@@ -220,14 +220,30 @@ h3 { font-size:22px; line-height:1.12; }
 .progress-line span { display:block; height:100%; background:var(--rust); border-radius:inherit; transition:width .35s; }
 .session-card h2 { font-size:clamp(37px,5vw,62px); margin:8px 0 5px; }
 .session-desc { color:var(--sub); line-height:1.65; max-width:550px; }
-.exercise-visual { height:190px; border-radius:20px; background:#ead7bd; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; margin:25px 0; }
-.exercise-visual:before,.exercise-visual:after { content:''; position:absolute; border:2px solid #c9a77e; width:260px; height:260px; border-radius:50%; }
-.exercise-visual:after { width:370px; height:370px; }
-.exercise-visual .mini-brody { height:220px; width:auto; position:relative; z-index:1; margin-top:28px; }
+.exercise-guide { margin:24px 0 26px; }
+.exercise-guide-header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+.exercise-guide-header p { color:var(--sub); font-size:12px; margin:4px 0 0; }
+.guide-play { border:1px solid #ddc9b0; background:var(--paper); color:var(--ink); border-radius:12px; min-height:38px; padding:0 12px; display:flex; align-items:center; gap:7px; font-size:12px; font-weight:800; }
+.guide-play:hover { border-color:var(--rust); color:var(--rust); }
+.exercise-guide-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.guide-step { min-width:0; border:1.5px solid #e6d8c4; background:var(--paper); border-radius:17px; padding:9px; color:var(--ink); text-align:left; transition:border-color .2s,transform .2s,background .2s; }
+.guide-step:hover { transform:translateY(-2px); border-color:#c28a57; }
+.guide-step.active { border-color:var(--rust); background:#fff4e4; box-shadow:0 0 0 2px #b6552d18; }
+.guide-step-number { display:block; font:700 10px var(--app-font-mono); color:var(--rust); margin:1px 0 4px; }
+.guide-image { display:grid; place-items:center; height:104px; border-radius:11px; background:#f1e3d0; overflow:hidden; }
+.exercise-figure { width:100%; height:100%; }
+.guide-step strong { display:block; font-size:12px; margin:8px 1px 3px; }
+.guide-step small { display:block; min-height:44px; color:var(--sub); font-size:10px; line-height:1.45; margin:0 1px 2px; }
+.guide-disclaimer { margin:9px 2px 0; color:var(--sub); font-size:10px; line-height:1.45; }
 .set-list { display:flex; flex-wrap:wrap; gap:9px; margin:20px 0; }
 .set-button { border:1.5px solid #d8c5ac; background:var(--paper); border-radius:13px; min-height:44px; padding:0 15px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:7px; }
 .set-button.checked { background:var(--gold); border-color:var(--gold); }
 .session-controls { display:flex; justify-content:space-between; gap:10px; margin-top:26px; flex-wrap:wrap; }
+.session-exit { display:inline-flex; align-items:center; gap:5px; border:1px solid #ddc9b0; color:var(--sub); background:transparent; border-radius:10px; padding:6px 9px; font-size:11px; font-weight:800; }
+.session-exit:hover { border-color:var(--rust); color:var(--rust); }
+.session-target-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.mobile-rest { display:none; }
+.session-set-hint { font-size:12px; color:var(--sub); margin:0; }
 .aside-stack { display:grid; gap:16px; }
 .aside-card { padding:22px; }
 .aside-card h3 { margin:4px 0 12px; }
@@ -316,6 +332,56 @@ h3 { font-size:22px; line-height:1.12; }
   .day-card h3 { font-size:19px; }
   .session-card { padding:20px; }
   .toast { bottom:94px; right:14px; left:14px; text-align:center; }
+  .app-shell:has(.guided-session-page) { height:100dvh; min-height:0; overflow:hidden; }
+  .app-shell:has(.guided-session-page) .side-nav,
+  .app-shell:has(.guided-session-page) .topbar,
+  .app-shell:has(.guided-session-page) .mobile-nav { display:none; }
+  .app-shell:has(.guided-session-page) .main { height:100dvh; overflow:hidden; padding:10px 12px; }
+  .app-shell:has(.guided-session-page) .content { height:100%; display:flex; flex-direction:column; }
+  .guided-session-page { display:flex; flex:1; min-height:0; flex-direction:column; overflow:hidden; }
+  .guided-session-page .page-intro { display:none; }
+  .guided-session-page .page-grid { display:block; flex:1; min-height:0; }
+  .guided-session-page .session-card { display:flex; flex-direction:column; height:100%; min-height:0; overflow:hidden; padding:11px 12px; border-radius:18px; }
+  .guided-session-page .aside-stack { display:none; }
+  .guided-session-page .session-top { gap:7px; }
+  .guided-session-page .session-top .eyebrow { font-size:9px; letter-spacing:.04em; white-space:nowrap; }
+  .guided-session-page .session-exit { padding:5px 7px; font-size:10px; white-space:nowrap; }
+  .guided-session-page .progress-line { height:5px; margin:9px 0 10px; }
+  .guided-session-page .session-card h2 { font-size:clamp(25px,7vw,32px); margin:0; line-height:1; }
+  .guided-session-page .session-card > .session-desc { font-size:11px; line-height:1.3; margin:3px 0 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .guided-session-page .exercise-guide { margin:8px 0 7px; }
+  .guided-session-page .exercise-guide-header { margin-bottom:6px; }
+  .guided-session-page .exercise-guide-header .eyebrow { font-size:9px; }
+  .guided-session-page .exercise-guide-header p { display:none; }
+  .guided-session-page .guide-play { min-height:30px; padding:0 8px; border-radius:9px; font-size:10px; }
+  .guided-session-page .exercise-guide-steps { gap:6px; }
+  .guided-session-page .guide-step { padding:5px; border-radius:12px; }
+  .guided-session-page .guide-step-number { font-size:8px; margin:0 0 2px; }
+  .guided-session-page .guide-image { height:clamp(54px,9vh,72px); border-radius:8px; }
+  .guided-session-page .guide-step strong { font-size:10px; margin:4px 1px 2px; }
+  .guided-session-page .guide-step small { min-height:0; max-height:2.5em; font-size:9px; line-height:1.25; margin:0 1px; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+  .guided-session-page .guide-disclaimer { display:none; }
+  .guided-session-page .session-target-row { min-height:38px; }
+  .guided-session-page .session-target-row .eyebrow { font-size:9px; }
+  .guided-session-page .session-target-row h3 { font-size:17px; line-height:1; }
+  .guided-session-page .session-cue { margin:3px 0 0!important; font-size:10px!important; line-height:1.2!important; }
+  .guided-session-page .mobile-rest { display:flex; align-items:center; gap:6px; }
+  .guided-session-page .mobile-rest .eyebrow { margin-right:2px; }
+  .guided-session-page .mobile-rest strong { font:700 15px 'Bricolage Grotesque'; letter-spacing:-.04em; }
+  .guided-session-page .mobile-rest button { width:28px; height:28px; display:grid; place-items:center; border:1px solid #ddc9b0; border-radius:8px; color:var(--ink); background:var(--paper); }
+  .guided-session-page .set-list { margin:7px 0 3px; gap:6px; }
+  .guided-session-page .set-button { min-height:34px; padding:0 10px; border-radius:10px; font-size:11px; }
+  .guided-session-page .session-set-hint { display:none; }
+  .guided-session-page .session-controls { margin-top:auto; padding-top:7px; gap:7px; flex-wrap:nowrap; }
+  .guided-session-page .session-controls .button { min-height:40px; padding:0 12px; border-radius:12px; font-size:12px; }
+}
+@media(max-width:767px) and (max-height:740px) {
+  .app-shell:has(.guided-session-page) .main { padding:6px 10px; }
+  .guided-session-page .session-card { padding:8px 10px; }
+  .guided-session-page .exercise-guide { margin:5px 0 4px; }
+  .guided-session-page .guide-image { height:52px; }
+  .guided-session-page .guide-step small { -webkit-line-clamp:1; max-height:1.25em; }
+  .guided-session-page .session-cue { display:none; }
 }
 @media(max-width:390px) { .hero-copy { max-width:70%; } .hero-mascot { width:200px; right:-48px; } .hero h2 { font-size:34px; } .choice { padding:13px; } .choice.selected { padding:12.5px; } }
 @media(prefers-reduced-motion:reduce) { *,*:before,*:after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Clock3, Pause, Play, RotateCcw, Sparkles, Timer, X } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 import { Brody } from '../components/Brody';
+import { ExerciseGuide } from '../components/ExerciseGuide';
 import { SectionHeading } from '../components/Shell';
 import { useFitness } from '../hooks/use-fitness';
 import { dayIndex, dateForDay, getPlan, getStats, localDate, WEEKDAYS, type Session, type Workout } from '../lib/fitness';
@@ -47,6 +48,7 @@ export default function Today() {
     if(!checked){setSeconds(workout.exercises[currentSession.exercise].rest);setRunning(true);setToast('Set done. Take your breather.');}
   };
   const changeExercise = (delta:number) => { if(!currentSession || !workout) return; patch({exercise:Math.max(0,Math.min(workout.exercises.length-1,currentSession.exercise+delta))});setRunning(false);setSeconds(45); };
+  const leaveSession = () => { setStarted(false); setRunning(false); };
   const finish = () => {
     if(!workout || !currentSession) return;
     finishWorkout({id:key,date,day:selectedDay,title:workout.title,duration:workout.duration,sets:currentSession.completedSets.length});
@@ -58,22 +60,21 @@ export default function Today() {
   if(started && currentSession) {
     const exercise = workout.exercises[currentSession.exercise];
     const done = Array.from({length:exercise.sets},(_,i)=>currentSession.completedSets.includes(`${currentSession.exercise}-${i}`)).filter(Boolean).length;
-    return <div className="animate-in">
+    return <div className="animate-in guided-session-page">
       <div className="page-intro"><span className="eyebrow">YOUR GUIDED SESSION / {WEEKDAYS[selectedDay].toUpperCase()}</span><h1>You've got this.</h1><p>One move at a time. Brody's right here with you.</p></div>
       <div className="page-grid"><section className="card session-card">
-        <div className="session-top"><span className="eyebrow">MOVE {currentSession.exercise+1} OF {workout.exercises.length}</span><span className="eyebrow">{currentSession.completedSets.length} / {allSets} SETS</span></div>
+        <div className="session-top"><span className="eyebrow">MOVE {currentSession.exercise+1} OF {workout.exercises.length}</span><span className="eyebrow">{currentSession.completedSets.length} / {allSets} SETS</span><button className="session-exit" onClick={leaveSession} data-testid="button-leave-session"><X size={15}/> Save & exit</button></div>
         <div className="progress-line"><span style={{width:`${currentSession.completedSets.length/allSets*100}%`}}/></div>
         <h2 data-testid="text-current-exercise">{exercise.name}</h2><p className="session-desc">{exercise.description}</p>
-        <div className="exercise-visual"><Brody className="mini-brody" pose="cheer"/></div>
-        <span className="eyebrow">YOUR TARGET</span><h3 style={{margin:'6px 0 0'}}>{exercise.sets} sets · {exercise.reps}</h3>
-        <p className="session-desc" style={{marginTop:8}}>Brody's tip: {exercise.cue}</p>
+        <ExerciseGuide name={exercise.name}/>
+        <div className="session-target-row"><div><span className="eyebrow">YOUR TARGET</span><h3 style={{margin:'4px 0 0'}}>{exercise.sets} sets · {exercise.reps}</h3></div><div className="mobile-rest"><span className="eyebrow">REST</span><strong>{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</strong><button onClick={()=>{if(seconds===0)setSeconds(exercise.rest);setRunning(!running)}} aria-label={running?'Pause rest timer':'Start rest timer'} data-testid="button-toggle-mobile-timer">{running?<Pause size={15}/>:<Play size={15}/>}</button><button onClick={()=>{setRunning(false);setSeconds(exercise.rest)}} aria-label="Reset rest timer" data-testid="button-reset-mobile-timer"><RotateCcw size={14}/></button></div></div>
+        <p className="session-desc session-cue">Brody's tip: {exercise.cue}</p>
         <div className="set-list">{Array.from({length:exercise.sets},(_,i)=><button key={i} className={`set-button ${currentSession.completedSets.includes(`${currentSession.exercise}-${i}`)?'checked':''}`} onClick={()=>markSet(i)} data-testid={`button-set-${i+1}`}>{currentSession.completedSets.includes(`${currentSession.exercise}-${i}`)&&<Check size={16} strokeWidth={3}/>}Set {i+1}</button>)}</div>
-        <p style={{fontSize:12,color:'var(--sub)',margin:0}}>{done===exercise.sets?'Nice work. You can move on when ready.':'Tap a set when you finish it.'}</p>
+        <p className="session-set-hint">{done===exercise.sets?'Nice work. You can move on when ready.':'Tap a set when you finish it.'}</p>
         <div className="session-controls"><button className="button outline" onClick={()=>changeExercise(-1)} disabled={currentSession.exercise===0} data-testid="button-previous-exercise"><ArrowLeft size={17}/> Previous</button>{currentSession.exercise===workout.exercises.length-1?<button className="button rust" onClick={()=>setShowFinish(true)} data-testid="button-finish-workout">Finish workout <Check size={17}/></button>:<button className="button rust" onClick={()=>changeExercise(1)} data-testid="button-next-exercise">Next move <ArrowRight size={17}/></button>}</div>
       </section><aside className="aside-stack">
         <div className="card aside-card"><span className="eyebrow">REST TIMER</span><div className="timer-digits" data-testid="text-rest-timer">{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</div><div className="timer-actions"><button className="button small" onClick={()=>{if(seconds===0)setSeconds(exercise.rest);setRunning(!running)}} data-testid="button-toggle-timer">{running?<><Pause size={15}/> Pause</>:<><Play size={15}/> {seconds===0?'Restart':'Start'}</>}</button><button className="icon-button" onClick={()=>{setRunning(false);setSeconds(exercise.rest)}} aria-label="Reset timer" data-testid="button-reset-timer"><RotateCcw size={17}/></button></div><p style={{fontSize:12,color:'var(--sub)',margin:'14px 0 0'}}>Rest is part of the work, too.</p></div>
         <div className="card aside-card"><span className="eyebrow">UP NEXT</span><h3 style={{marginTop:8}}>Today's moves</h3>{workout.exercises.map((move,i)=><div key={i} className={`queue-row ${i===currentSession.exercise?'active':''}`}><span>{String(i+1).padStart(2,'0')}</span>{move.name}{i<currentSession.exercise&&<Check size={14} style={{marginLeft:'auto'}}/>}</div>)}</div>
-        <button className="button outline" onClick={()=>{setStarted(false);setRunning(false)}} data-testid="button-leave-session"><X size={16}/> Save & leave session</button>
       </aside></div>
       {showFinish&&<div className="overlay" role="dialog" aria-modal="true" aria-label="Finish workout"><div className="modal"><Brody className="mini-brody" pose="cheer"/><span className="eyebrow">LOOK AT YOU GO</span><h2>That's a wrap!</h2><p>You completed {currentSession.completedSets.length} of {allSets} sets. Every bit of effort counts. Ready to log this one?</p><div className="modal-actions"><button className="button outline" onClick={()=>setShowFinish(false)} data-testid="button-keep-going">Keep going</button><button className="button rust" onClick={finish} data-testid="button-confirm-finish">Log workout <Check size={17}/></button></div></div></div>}
       {toast&&<div className="toast" role="status" data-testid="status-workout">{toast}</div>}
