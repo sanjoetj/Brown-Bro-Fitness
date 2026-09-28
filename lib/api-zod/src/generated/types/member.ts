@@ -9,4 +9,6 @@
 export interface Member {
   id: string;
   email: string;
+  emailVerified: boolean;
+  verificationRequired: boolean;
 }

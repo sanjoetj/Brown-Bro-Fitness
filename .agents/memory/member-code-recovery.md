@@ -1,10 +1,10 @@
 ---
 name: Member code recovery boundary
-description: Why email-plus-reusable-code access does not imply email verification or signed-out recovery
+description: Recovery eligibility for newly verified and pre-existing unverified member accounts
 ---
 
-Member email is an account identifier, not proof that the member controls the mailbox. The app issues a reusable code and shows it only at registration or while rotating it from an existing signed-in session. Do not describe the email as verified or suggest that a signed-out member can recover a lost code without a separate verified recovery flow.
+Member email is an account identifier until the member proves mailbox control. New registrations require verification. Pre-existing accounts remain unverified until their signed-in owner verifies them; signed-out lost-code recovery is offered only for verified addresses.
 
-**Why:** The user chose email plus a reusable code, and no email delivery channel is configured. A code reset based only on entering an address would let someone else take over the account.
+**Why:** Some accounts were created before email delivery existed. Automatically treating their addresses as verified, or allowing mailbox-only recovery for them, could transfer workouts to whoever controls an address that was entered incorrectly or without consent.
 
-**How to apply:** Keep member-facing copy explicit about saving the code. If adding signed-out recovery later, first establish a verified delivery or identity check before issuing a replacement.
+**How to apply:** Keep member-facing copy explicit about saving the code. Require proof of mailbox control before activating new accounts or enabling recovery; give signed-in legacy members a verification path, but never silently mark them verified.

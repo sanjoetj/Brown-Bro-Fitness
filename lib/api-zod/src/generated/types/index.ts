@@ -8,6 +8,7 @@
 
 export * from './accountChangedError';
 export * from './completion';
+export * from './emailChallengeInput';
 export * from './equipment';
 export * from './experience';
 export * from './fitnessState';
@@ -21,6 +22,8 @@ export * from './member';
 export * from './memberIdParameter';
 export * from './memberWithCode';
 export * from './preferences';
+export * from './recoveryConfirmation';
+export * from './recoveryRequest';
 export * from './registerInput';
 export * from './session';
 export * from './sessionChangedError';

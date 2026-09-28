@@ -12,6 +12,8 @@ export interface HealthStatus {
 export interface Member {
   id: string;
   email: string;
+  emailVerified: boolean;
+  verificationRequired: boolean;
 }
 
 export interface MemberWithCode {
@@ -19,6 +21,32 @@ export interface MemberWithCode {
   email: string;
   /** @minLength 20 */
   code: string;
+  emailVerified: boolean;
+  verificationRequired: boolean;
+  verificationEmailSent?: boolean;
+}
+
+export interface EmailChallengeInput {
+  /**
+     * @minLength 20
+     * @maxLength 128
+     */
+  token: string;
+}
+
+export interface RecoveryRequest {
+  /** @maxLength 254 */
+  email: string;
+}
+
+export interface RecoveryConfirmation {
+  /** @maxLength 254 */
+  email: string;
+  /**
+     * @minLength 20
+     * @maxLength 128
+     */
+  token: string;
 }
 
 export interface RegisterInput {

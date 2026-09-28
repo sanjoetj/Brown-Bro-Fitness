@@ -4,8 +4,8 @@ import { DEFAULT_PREFERENCES, type Completion, type FitnessData, type Preference
 const LEGACY_STORAGE_KEY = 'brown-bro-fitness-v1';
 const emptyState: FitnessData = { preferences: null, history: [], session: null };
 
-export type FitnessAccount = { id: string; email: string };
-type Registration = FitnessAccount & { code: string };
+export type FitnessAccount = { id: string; email: string; emailVerified: boolean; verificationRequired: boolean };
+type Registration = FitnessAccount & { code: string; verificationEmailSent?: boolean };
 
 type FitnessContextValue = FitnessData & {
   account: FitnessAccount | null;
@@ -17,6 +17,10 @@ type FitnessContextValue = FitnessData & {
   login: (email: string, code: string) => Promise<void>;
   logout: () => Promise<void>;
   rotateCode: () => Promise<Registration>;
+  sendVerification: () => Promise<void>;
+  confirmVerification: (token: string) => Promise<void>;
+  requestRecovery: (email: string) => Promise<void>;
+  recoverCode: (email: string, token: string) => Promise<Registration>;
   importLegacy: () => Promise<void>;
   setPreferences: (preferences: Preferences) => Promise<void>;
   saveSession: (session: Session | null) => Promise<void>;
@@ -49,7 +53,7 @@ async function request<T>(path: string, method = 'GET', body?: unknown, expected
       : response.status === 401 ? 'Please sign in again.' : 'Something went wrong. Please try again.';
     throw new ApiError(message, response.status, typeof payload?.code === 'string' ? payload.code : undefined);
   }
-  return response.status === 204 ? undefined as T : response.json() as Promise<T>;
+  return response.status === 204 || response.status === 202 ? undefined as T : response.json() as Promise<T>;
 }
 
 function readLegacy(): FitnessData | null {
@@ -93,6 +97,10 @@ export function FitnessProvider({ children }: { children: ReactNode }) {
   const loadCurrent = useCallback(async () => {
     try {
       const user = await request<FitnessAccount>('auth/me');
+      if (user.verificationRequired && !user.emailVerified) {
+        commitAccount(user, emptyState);
+        return;
+      }
       const state = await request<FitnessData>('fitness/state');
       const confirmed = await request<FitnessAccount>('auth/me');
       if (confirmed.id !== user.id) throw new ApiError('Your account changed while loading. Try again.', 409, 'ACCOUNT_CHANGED');
@@ -150,12 +158,16 @@ export function FitnessProvider({ children }: { children: ReactNode }) {
 
   const register = async (email: string): Promise<Registration> => {
     const result = await request<Registration>('auth/register', 'POST', { email });
-    commitAccount({ id: result.id, email: result.email }, emptyState);
+    commitAccount(result, emptyState);
     return result;
   };
 
   const login = async (email: string, code: string) => {
     const user = await request<FitnessAccount>('auth/login', 'POST', { email, code });
+    if (user.verificationRequired && !user.emailVerified) {
+      commitAccount(user, emptyState);
+      return;
+    }
     const state = await request<FitnessData>('fitness/state');
     const confirmed = await request<FitnessAccount>('auth/me');
     if (confirmed.id !== user.id) throw new ApiError('Your account changed while signing in. Try again.', 409, 'ACCOUNT_CHANGED');
@@ -168,6 +180,20 @@ export function FitnessProvider({ children }: { children: ReactNode }) {
   };
 
   const rotateCode = () => authenticatedRequest<Registration>('auth/rotate-code', 'POST');
+  const sendVerification = () => authenticatedRequest<void>('auth/verification/send', 'POST');
+  const confirmVerification = async (token: string) => {
+    await authenticatedRequest<FitnessAccount>('auth/verification/confirm', 'POST', { token });
+    await loadCurrent();
+  };
+  const requestRecovery = (email: string) => request<void>('auth/recovery/request', 'POST', { email });
+  const recoverCode = async (email: string, token: string): Promise<Registration> => {
+    const result = await request<Registration>('auth/recovery/confirm', 'POST', { email, token });
+    const state = await request<FitnessData>('fitness/state');
+    const confirmed = await request<FitnessAccount>('auth/me');
+    if (confirmed.id !== result.id) throw new ApiError('Your account changed while signing in. Try again.', 409, 'ACCOUNT_CHANGED');
+    commitAccount(confirmed, state);
+    return result;
+  };
 
   const importLegacy = async () => {
     const legacy = readLegacy();
@@ -203,7 +229,7 @@ export function FitnessProvider({ children }: { children: ReactNode }) {
   return (
     <FitnessContext.Provider value={{
       ...data, account, loading, loadError, legacyAvailable, retryLoad,
-      register, login, logout, rotateCode, importLegacy,
+      register, login, logout, rotateCode, sendVerification, confirmVerification, requestRecovery, recoverCode, importLegacy,
       setPreferences, saveSession, finishWorkout, reset,
     }}>
       {children}

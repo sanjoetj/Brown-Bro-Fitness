@@ -11,4 +11,7 @@ export interface MemberWithCode {
   email: string;
   /** @minLength 20 */
   code: string;
+  emailVerified: boolean;
+  verificationRequired: boolean;
+  verificationEmailSent?: boolean;
 }

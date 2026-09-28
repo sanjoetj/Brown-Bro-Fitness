@@ -34,7 +34,10 @@ export const registerResponseCodeMin = 20;
 export const RegisterResponse = zod.object({
   "id": zod.string().uuid(),
   "email": zod.string().email(),
-  "code": zod.string().min(registerResponseCodeMin)
+  "code": zod.string().min(registerResponseCodeMin),
+  "emailVerified": zod.boolean(),
+  "verificationRequired": zod.boolean(),
+  "verificationEmailSent": zod.boolean().optional()
 })
 
 
@@ -55,7 +58,9 @@ export const LoginBody = zod.object({
 
 export const LoginResponse = zod.object({
   "id": zod.string().uuid(),
-  "email": zod.string().email()
+  "email": zod.string().email(),
+  "emailVerified": zod.boolean(),
+  "verificationRequired": zod.boolean()
 })
 
 
@@ -64,7 +69,9 @@ export const LoginResponse = zod.object({
  */
 export const GetMeResponse = zod.object({
   "id": zod.string().uuid(),
-  "email": zod.string().email()
+  "email": zod.string().email(),
+  "emailVerified": zod.boolean(),
+  "verificationRequired": zod.boolean()
 })
 
 
@@ -92,7 +99,87 @@ export const rotateCodeResponseCodeMin = 20;
 export const RotateCodeResponse = zod.object({
   "id": zod.string().uuid(),
   "email": zod.string().email(),
-  "code": zod.string().min(rotateCodeResponseCodeMin)
+  "code": zod.string().min(rotateCodeResponseCodeMin),
+  "emailVerified": zod.boolean(),
+  "verificationRequired": zod.boolean(),
+  "verificationEmailSent": zod.boolean().optional()
+})
+
+
+/**
+ * @summary Email a short-lived verification token to the signed-in member
+ */
+export const SendEmailVerificationHeader = zod.object({
+  "X-BBF-Member-Id": zod.string().uuid().describe('Authenticated member context; must match the current cookie session.')
+})
+
+export const SendEmailVerificationResponse = zod.void()
+
+
+/**
+ * @summary Verify ownership of the signed-in member's email
+ */
+export const ConfirmEmailVerificationHeader = zod.object({
+  "X-BBF-Member-Id": zod.string().uuid().describe('Authenticated member context; must match the current cookie session.')
+})
+
+export const confirmEmailVerificationBodyTokenMin = 20;
+export const confirmEmailVerificationBodyTokenMax = 128;
+
+
+
+export const ConfirmEmailVerificationBody = zod.object({
+  "token": zod.string().min(confirmEmailVerificationBodyTokenMin).max(confirmEmailVerificationBodyTokenMax)
+})
+
+export const ConfirmEmailVerificationResponse = zod.object({
+  "id": zod.string().uuid(),
+  "email": zod.string().email(),
+  "emailVerified": zod.boolean(),
+  "verificationRequired": zod.boolean()
+})
+
+
+/**
+ * @summary Request recovery email for a verified address
+ */
+export const requestCodeRecoveryBodyEmailMax = 254;
+
+
+
+export const RequestCodeRecoveryBody = zod.object({
+  "email": zod.string().email().max(requestCodeRecoveryBodyEmailMax)
+})
+
+export const RequestCodeRecoveryResponse = zod.void()
+
+
+/**
+ * @summary Replace a lost member code after mailbox proof
+ */
+export const confirmCodeRecoveryBodyEmailMax = 254;
+
+export const confirmCodeRecoveryBodyTokenMin = 20;
+export const confirmCodeRecoveryBodyTokenMax = 128;
+
+
+
+export const ConfirmCodeRecoveryBody = zod.object({
+  "email": zod.string().email().max(confirmCodeRecoveryBodyEmailMax),
+  "token": zod.string().min(confirmCodeRecoveryBodyTokenMin).max(confirmCodeRecoveryBodyTokenMax)
+})
+
+export const confirmCodeRecoveryResponseCodeMin = 20;
+
+
+
+export const ConfirmCodeRecoveryResponse = zod.object({
+  "id": zod.string().uuid(),
+  "email": zod.string().email(),
+  "code": zod.string().min(confirmCodeRecoveryResponseCodeMin),
+  "emailVerified": zod.boolean(),
+  "verificationRequired": zod.boolean(),
+  "verificationEmailSent": zod.boolean().optional()
 })
 
 

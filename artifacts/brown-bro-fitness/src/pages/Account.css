@@ -1,3 +1,5 @@
+.verify-page { display: grid; grid-template-columns: 1fr; place-items: center; background: var(--paper); }
+.verify-page .account-panel { min-height: 100dvh; width: min(100%, 610px); }
 .account-page {
   --account-cream: var(--cream, #f5eee2);
   --account-paper: var(--paper, #fff9ee);

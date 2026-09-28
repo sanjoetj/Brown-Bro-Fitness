@@ -51,6 +51,7 @@ paths:
         "400": { description: Invalid request }
         "409": { description: Account already exists }
         "429": { description: Too many requests }
+        "503": { description: Verification email could not be delivered; no account created }
   /auth/login:
     post:
       operationId: login
@@ -125,6 +126,76 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AccountChangedError"
+  /auth/verification/send:
+    post:
+      operationId: sendEmailVerification
+      tags: [auth]
+      summary: Email a short-lived verification token to the signed-in member
+      parameters:
+        - $ref: "#/components/parameters/MemberId"
+      responses:
+        "204": { description: Verification email sent or recently sent }
+        "401": { description: Not authenticated }
+        "409": { description: Account changed }
+        "503": { description: Email delivery unavailable }
+  /auth/verification/confirm:
+    post:
+      operationId: confirmEmailVerification
+      tags: [auth]
+      summary: Verify ownership of the signed-in member's email
+      parameters:
+        - $ref: "#/components/parameters/MemberId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EmailChallengeInput"
+      responses:
+        "200":
+          description: Verified member
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Member"
+        "400": { description: Invalid or expired token }
+        "401": { description: Not authenticated }
+  /auth/recovery/request:
+    post:
+      operationId: requestCodeRecovery
+      tags: [auth]
+      summary: Request recovery email for a verified address
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecoveryRequest"
+      responses:
+        "202": { description: Request accepted if an eligible account exists }
+        "400": { description: Invalid request }
+        "429": { description: Too many requests }
+        "503": { description: Email delivery is not configured }
+  /auth/recovery/confirm:
+    post:
+      operationId: confirmCodeRecovery
+      tags: [auth]
+      summary: Replace a lost member code after mailbox proof
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecoveryConfirmation"
+      responses:
+        "200":
+          description: New reusable code returned once, old sessions revoked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberWithCode"
+        "400": { description: Invalid or expired token }
+        "429": { description: Too many requests }
   /fitness/state:
     get:
       operationId: getFitnessState
@@ -138,6 +209,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/FitnessState"
         "401": { description: Not authenticated }
+        "403": { description: Email verification required for a new account }
     delete:
       operationId: deleteFitnessState
       tags: [fitness]
@@ -322,14 +394,38 @@ components:
       properties:
         id: { type: string, format: uuid }
         email: { type: string, format: email }
-      required: [id, email]
+        emailVerified: { type: boolean }
+        verificationRequired: { type: boolean }
+      required: [id, email, emailVerified, verificationRequired]
     MemberWithCode:
       type: object
       properties:
         id: { type: string, format: uuid }
         email: { type: string, format: email }
         code: { type: string, minLength: 20 }
-      required: [id, email, code]
+        emailVerified: { type: boolean }
+        verificationRequired: { type: boolean }
+        verificationEmailSent: { type: boolean }
+      required: [id, email, code, emailVerified, verificationRequired]
+    EmailChallengeInput:
+      type: object
+      additionalProperties: false
+      properties:
+        token: { type: string, minLength: 20, maxLength: 128 }
+      required: [token]
+    RecoveryRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+      required: [email]
+    RecoveryConfirmation:
+      type: object
+      additionalProperties: false
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        token: { type: string, minLength: 20, maxLength: 128 }
+      required: [email, token]
     RegisterInput:
       type: object
       additionalProperties: false

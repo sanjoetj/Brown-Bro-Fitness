@@ -22,6 +22,7 @@ import type {
 import type {
   AccountChangedError,
   Completion,
+  EmailChallengeInput,
   FitnessState,
   FitnessStateInput,
   HealthStatus,
@@ -30,6 +31,8 @@ import type {
   Member,
   MemberWithCode,
   Preferences,
+  RecoveryConfirmation,
+  RecoveryRequest,
   RegisterInput,
   SessionInput,
   SessionMutationError
@@ -538,6 +541,344 @@ export const useRotateCode = <TError = ErrorType<void | AccountChangedError>,
         TContext
       > => {
       return useMutation(getRotateCodeMutationOptions(options));
+    }
+
+export const getSendEmailVerificationUrl = () => {
+
+
+
+
+  return `/api/auth/verification/send`
+}
+
+/**
+ * @summary Email a short-lived verification token to the signed-in member
+ */
+export const sendEmailVerification = async ( options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+  return customFetch<void>(getSendEmailVerificationUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getSendEmailVerificationMutationKey = () => ['sendEmailVerification'] as const;
+
+export const getSendEmailVerificationMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendEmailVerification>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof sendEmailVerification>>, TError,void, TContext> => {
+
+const mutationKey = getSendEmailVerificationMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof sendEmailVerification>>, void> = () => {
+
+
+          return  sendEmailVerification(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SendEmailVerificationMutationResult = NonNullable<Awaited<ReturnType<typeof sendEmailVerification>>>
+
+    export type SendEmailVerificationMutationError = ErrorType<void>
+
+
+    /**
+ * @summary Email a short-lived verification token to the signed-in member
+ */
+export const useSendEmailVerification = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendEmailVerification>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof sendEmailVerification>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getSendEmailVerificationMutationOptions(options));
+    }
+
+export const getConfirmEmailVerificationUrl = () => {
+
+
+
+
+  return `/api/auth/verification/confirm`
+}
+
+/**
+ * @summary Verify ownership of the signed-in member's email
+ */
+export const confirmEmailVerification = async (emailChallengeInput: EmailChallengeInput, options?: Parameters<typeof customFetch>[1]): Promise<Member> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<Member>(getConfirmEmailVerificationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(emailChallengeInput)
+  }
+);}
+
+
+
+
+
+export const getConfirmEmailVerificationMutationKey = () => ['confirmEmailVerification'] as const;
+
+export const getConfirmEmailVerificationMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmEmailVerification>>, TError,ConfirmEmailVerificationMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof confirmEmailVerification>>, TError,ConfirmEmailVerificationMutationVariables, TContext> => {
+
+const mutationKey = getConfirmEmailVerificationMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof confirmEmailVerification>>, ConfirmEmailVerificationMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  confirmEmailVerification(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ConfirmEmailVerificationMutationResult = NonNullable<Awaited<ReturnType<typeof confirmEmailVerification>>>
+    export type ConfirmEmailVerificationMutationBody = BodyType<EmailChallengeInput>
+    export type ConfirmEmailVerificationMutationError = ErrorType<void>
+    export type ConfirmEmailVerificationMutationVariables = {data: BodyType<EmailChallengeInput>}
+
+    /**
+ * @summary Verify ownership of the signed-in member's email
+ */
+export const useConfirmEmailVerification = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmEmailVerification>>, TError,ConfirmEmailVerificationMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof confirmEmailVerification>>,
+        TError,
+        ConfirmEmailVerificationMutationVariables,
+        TContext
+      > => {
+      return useMutation(getConfirmEmailVerificationMutationOptions(options));
+    }
+
+export const getRequestCodeRecoveryUrl = () => {
+
+
+
+
+  return `/api/auth/recovery/request`
+}
+
+/**
+ * @summary Request recovery email for a verified address
+ */
+export const requestCodeRecovery = async (recoveryRequest: RecoveryRequest, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<void>(getRequestCodeRecoveryUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(recoveryRequest)
+  }
+);}
+
+
+
+
+
+export const getRequestCodeRecoveryMutationKey = () => ['requestCodeRecovery'] as const;
+
+export const getRequestCodeRecoveryMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestCodeRecovery>>, TError,RequestCodeRecoveryMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof requestCodeRecovery>>, TError,RequestCodeRecoveryMutationVariables, TContext> => {
+
+const mutationKey = getRequestCodeRecoveryMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof requestCodeRecovery>>, RequestCodeRecoveryMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  requestCodeRecovery(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RequestCodeRecoveryMutationResult = NonNullable<Awaited<ReturnType<typeof requestCodeRecovery>>>
+    export type RequestCodeRecoveryMutationBody = BodyType<RecoveryRequest>
+    export type RequestCodeRecoveryMutationError = ErrorType<void>
+    export type RequestCodeRecoveryMutationVariables = {data: BodyType<RecoveryRequest>}
+
+    /**
+ * @summary Request recovery email for a verified address
+ */
+export const useRequestCodeRecovery = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestCodeRecovery>>, TError,RequestCodeRecoveryMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof requestCodeRecovery>>,
+        TError,
+        RequestCodeRecoveryMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRequestCodeRecoveryMutationOptions(options));
+    }
+
+export const getConfirmCodeRecoveryUrl = () => {
+
+
+
+
+  return `/api/auth/recovery/confirm`
+}
+
+/**
+ * @summary Replace a lost member code after mailbox proof
+ */
+export const confirmCodeRecovery = async (recoveryConfirmation: RecoveryConfirmation, options?: Parameters<typeof customFetch>[1]): Promise<MemberWithCode> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<MemberWithCode>(getConfirmCodeRecoveryUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(recoveryConfirmation)
+  }
+);}
+
+
+
+
+
+export const getConfirmCodeRecoveryMutationKey = () => ['confirmCodeRecovery'] as const;
+
+export const getConfirmCodeRecoveryMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmCodeRecovery>>, TError,ConfirmCodeRecoveryMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof confirmCodeRecovery>>, TError,ConfirmCodeRecoveryMutationVariables, TContext> => {
+
+const mutationKey = getConfirmCodeRecoveryMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof confirmCodeRecovery>>, ConfirmCodeRecoveryMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  confirmCodeRecovery(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ConfirmCodeRecoveryMutationResult = NonNullable<Awaited<ReturnType<typeof confirmCodeRecovery>>>
+    export type ConfirmCodeRecoveryMutationBody = BodyType<RecoveryConfirmation>
+    export type ConfirmCodeRecoveryMutationError = ErrorType<void>
+    export type ConfirmCodeRecoveryMutationVariables = {data: BodyType<RecoveryConfirmation>}
+
+    /**
+ * @summary Replace a lost member code after mailbox proof
+ */
+export const useConfirmCodeRecovery = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmCodeRecovery>>, TError,ConfirmCodeRecoveryMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof confirmCodeRecovery>>,
+        TError,
+        ConfirmCodeRecoveryMutationVariables,
+        TContext
+      > => {
+      return useMutation(getConfirmCodeRecoveryMutationOptions(options));
     }
 
 export const getGetFitnessStateUrl = () => {

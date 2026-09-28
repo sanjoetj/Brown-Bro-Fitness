@@ -11,7 +11,7 @@ export const SESSION_LIFETIME_MS = 30 * 24 * 60 * 60 * 1000;
 declare global {
   namespace Express {
     interface Request {
-      authenticatedUser?: { id: string; email: string };
+      authenticatedUser?: { id: string; email: string; emailVerified: boolean; verificationRequired: boolean };
       sessionDigest?: string;
     }
   }
@@ -96,7 +96,7 @@ export const requireMember: RequestHandler = async (req, res, next) => {
     }
     const digest = digestSessionToken(token);
     const [record] = await db
-      .select({ id: usersTable.id, email: usersTable.email, digest: authSessionsTable.tokenDigest })
+      .select({ id: usersTable.id, email: usersTable.email, emailVerifiedAt: usersTable.emailVerifiedAt, verificationRequired: usersTable.verificationRequired, digest: authSessionsTable.tokenDigest })
       .from(authSessionsTable)
       .innerJoin(usersTable, eq(usersTable.id, authSessionsTable.userId))
       .where(and(eq(authSessionsTable.tokenDigest, digest), gt(authSessionsTable.expiresAt, new Date())))
@@ -105,12 +105,20 @@ export const requireMember: RequestHandler = async (req, res, next) => {
       res.status(401).json({ error: "Not authenticated" });
       return;
     }
-    req.authenticatedUser = { id: record.id, email: record.email };
+    req.authenticatedUser = { id: record.id, email: record.email, emailVerified: !!record.emailVerifiedAt, verificationRequired: record.verificationRequired };
     req.sessionDigest = record.digest;
     next();
   } catch (error) {
     next(error);
   }
+};
+
+export const requireVerifiedMember: RequestHandler = (req, res, next) => {
+  if (req.authenticatedUser?.verificationRequired && !req.authenticatedUser.emailVerified) {
+    res.status(403).json({ error: "Verify your email before using your workout account." });
+    return;
+  }
+  next();
 };
 
 export const requireMemberIdentity: RequestHandler = (req, res, next) => {

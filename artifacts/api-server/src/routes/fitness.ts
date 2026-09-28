@@ -15,9 +15,14 @@ import {
   PutFitnessSessionResponse,
 } from "@workspace/api-zod";
 import { db, fitnessStatesTable, type StoredCompletion } from "@workspace/db";
-import { requireMember, requireMemberIdentity } from "../lib/auth";
+import { requireMember, requireMemberIdentity, requireVerifiedMember } from "../lib/auth";
 
 const router: IRouter = Router();
+router.use("/fitness", requireMember, (req, res, next) => {
+  // A new member may bring over local workouts during sign-up before confirming email.
+  if (req.path === "/import" && req.method === "POST") return next();
+  return requireVerifiedMember(req, res, next);
+});
 
 type FitnessData = {
   preferences: typeof fitnessStatesTable.$inferSelect.preferences;
