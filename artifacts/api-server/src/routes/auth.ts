@@ -164,6 +164,7 @@ router.post("/auth/verification/confirm", confirmLimit, requireMember, requireMe
   if (!parsed.success) { res.status(400).json({ error: "Invalid verification code" }); return; }
   const user = req.authenticatedUser!;
   const confirmed = await db.transaction(async (tx) => {
+    await tx.select({ id: usersTable.id }).from(usersTable).where(eq(usersTable.id, user.id)).for("update");
     const [used] = await tx.delete(emailChallengesTable).where(and(
       eq(emailChallengesTable.userId, user.id),
       eq(emailChallengesTable.purpose, "verification"),
@@ -204,27 +205,28 @@ router.post("/auth/recovery/confirm", confirmLimit, async (req, res): Promise<vo
   const email = normalizeEmail(parsed.data.email);
   const digest = tokenDigest(parsed.data.token);
   const result = await db.transaction(async (tx) => {
-    const [challenge] = await tx.select({ id: emailChallengesTable.id, userId: usersTable.id })
-      .from(emailChallengesTable)
-      .innerJoin(usersTable, eq(usersTable.id, emailChallengesTable.userId))
-      .where(and(
-        eq(usersTable.email, email), gt(usersTable.emailVerifiedAt, new Date(0)),
-        eq(emailChallengesTable.purpose, "recovery"), eq(emailChallengesTable.tokenDigest, digest),
-        gt(emailChallengesTable.expiresAt, new Date()),
-      )).for("update").limit(1);
+    const [user] = await tx.select({ id: usersTable.id }).from(usersTable)
+      .where(and(eq(usersTable.email, email), gt(usersTable.emailVerifiedAt, new Date(0))))
+      .for("update").limit(1);
+    if (!user) return null;
+    const [challenge] = await tx.delete(emailChallengesTable).where(and(
+      eq(emailChallengesTable.userId, user.id),
+      eq(emailChallengesTable.purpose, "recovery"),
+      eq(emailChallengesTable.tokenDigest, digest),
+      gt(emailChallengesTable.expiresAt, new Date()),
+    )).returning({ id: emailChallengesTable.id });
     if (!challenge) return null;
     const code = createMemberCode();
     const { salt, hash } = await hashMemberCode(code);
-    await tx.delete(emailChallengesTable).where(eq(emailChallengesTable.id, challenge.id));
-    await tx.delete(emailChallengesTable).where(and(eq(emailChallengesTable.userId, challenge.userId), eq(emailChallengesTable.purpose, "recovery")));
-    await tx.update(usersTable).set({ codeSalt: salt, codeHash: hash }).where(eq(usersTable.id, challenge.userId));
-    await tx.delete(authSessionsTable).where(eq(authSessionsTable.userId, challenge.userId));
+    await tx.delete(emailChallengesTable).where(and(eq(emailChallengesTable.userId, user.id), eq(emailChallengesTable.purpose, "recovery")));
+    await tx.update(usersTable).set({ codeSalt: salt, codeHash: hash }).where(eq(usersTable.id, user.id));
+    await tx.delete(authSessionsTable).where(eq(authSessionsTable.userId, user.id));
     const token = randomBytes(32).toString("base64url");
     await tx.insert(authSessionsTable).values({
-      userId: challenge.userId, tokenDigest: digestSessionToken(token),
+      userId: user.id, tokenDigest: digestSessionToken(token),
       expiresAt: new Date(Date.now() + SESSION_LIFETIME_MS),
     });
-    return { token, code, userId: challenge.userId };
+    return { token, code, userId: user.id };
   });
   if (!result) { res.status(400).json({ error: "Invalid or expired recovery code. Request a new one." }); return; }
   setSessionCookie(res, req, result.token);
