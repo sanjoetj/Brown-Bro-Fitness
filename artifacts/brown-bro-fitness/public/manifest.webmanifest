@@ -1,0 +1,18 @@
+{
+  "name": "Brown Bro Fitness",
+  "short_name": "Brown Bro",
+  "description": "Your workout buddy, hype man, and a plan that fits your life.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5eee2",
+  "theme_color": "#493025",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Brown Bro Fitness"
+description = "A mobile-first personalized fitness coach built around a memorable brown mascot. Users set their goal and experience level, receive a tailored weekly plan, complete guided workouts, and track strength, consistency, and progress."
+version = "1.0.0"
+id = "artifacts/brown-bro-fitness"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18625
+
+[services.development]
+run = "pnpm --filter @workspace/brown-bro-fitness run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/brown-bro-fitness", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/brown-bro-fitness/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18625"
+BASE_PATH = "/"
