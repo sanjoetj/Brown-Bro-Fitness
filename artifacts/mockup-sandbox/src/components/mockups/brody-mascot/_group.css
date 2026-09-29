@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --cream: #f5eee2;
+  --paper: #fff9ee;
+  --ink: #342217;
+  --coffee: #493025;
+  --rust: #b6552d;
+  --gold: #f1be63;
+  --sand: #e5d1b6;
+  --soft: #eee1cf;
+  --sub: #826b5b;
+  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-mono: 'Space Mono', monospace;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--app-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.brody-preview {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.brody-preview-mascot {
+  display: block;
+  width: min(100%, 390px);
+  height: auto;
+}

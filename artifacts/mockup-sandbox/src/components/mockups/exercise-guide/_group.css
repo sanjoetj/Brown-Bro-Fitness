@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --cream: #f5eee2;
+  --paper: #fff9ee;
+  --ink: #342217;
+  --coffee: #493025;
+  --rust: #b6552d;
+  --gold: #f1be63;
+  --sand: #e5d1b6;
+  --soft: #eee1cf;
+  --sub: #826b5b;
+  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-mono: 'Space Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--app-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+.eyebrow {
+  color: var(--rust);
+  font: 700 11px var(--app-font-mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.exercise-guide-preview {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.exercise-guide {
+  width: 100%;
+  max-width: 850px;
+  margin: 24px 0 26px;
+}
+
+.exercise-guide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.exercise-guide-header p {
+  color: var(--sub);
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+.guide-play {
+  border: 1px solid #ddc9b0;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 12px;
+  min-height: 38px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.guide-play:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.exercise-guide-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.guide-step {
+  min-width: 0;
+  border: 1.5px solid #e6d8c4;
+  background: var(--paper);
+  border-radius: 17px;
+  padding: 9px;
+  color: var(--ink);
+  text-align: left;
+  transition: border-color .2s, transform .2s, background .2s;
+}
+
+.guide-step:hover {
+  transform: translateY(-2px);
+  border-color: #c28a57;
+}
+
+.guide-step.active {
+  border-color: var(--rust);
+  background: #fff4e4;
+  box-shadow: 0 0 0 2px #b6552d18;
+}
+
+.guide-step-number {
+  display: block;
+  font: 700 10px var(--app-font-mono);
+  color: var(--rust);
+  margin: 1px 0 4px;
+}
+
+.guide-image {
+  display: grid;
+  place-items: center;
+  height: 104px;
+  border-radius: 11px;
+  background: #f1e3d0;
+  overflow: hidden;
+}
+
+.exercise-figure {
+  width: 100%;
+  height: 100%;
+}
+
+.guide-step strong {
+  display: block;
+  font-size: 12px;
+  margin: 8px 1px 3px;
+}
+
+.guide-step small {
+  display: block;
+  min-height: 44px;
+  color: var(--sub);
+  font-size: 10px;
+  line-height: 1.45;
+  margin: 0 1px 2px;
+}
+
+.guide-disclaimer {
+  margin: 9px 2px 0;
+  color: var(--sub);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+@media (max-width: 560px) {
+  .exercise-guide-preview {
+    padding: 12px;
+  }
+
+  .guide-image {
+    height: 84px;
+  }
+
+  .guide-step {
+    padding: 6px;
+  }
+
+  .guide-step small {
+    min-height: 58px;
+  }
+}

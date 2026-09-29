@@ -58,7 +58,7 @@
 .account-story h1 em { font-style: normal; color: var(--account-gold); }
 .account-story-content > p { color: #e8d4c0; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.65; max-width: 380px; margin: 0; }
 .account-brody-stage { position: relative; flex: 1; min-height: 230px; display: flex; align-items: end; justify-content: center; }
-.account-brody { width: clamp(225px, 29vw, 370px); height: auto; max-height: 47vh; margin-bottom: -56px; filter: drop-shadow(0 22px 20px #24150e48); animation: account-enter .8s .15s both cubic-bezier(.2,.8,.2,1); }
+.account-brody { width: clamp(225px, 29vw, 370px); height: auto; max-height: 47vh; margin-bottom: 0; filter: drop-shadow(0 22px 20px #24150e48); animation: account-enter .8s .15s both cubic-bezier(.2,.8,.2,1); }
 .account-speech {
   position: absolute; z-index: 2; left: max(5%, calc(50% - 260px)); top: 12%;
   padding: 11px 15px; border-radius: 14px 14px 4px 14px; background: var(--account-paper); color: var(--account-ink);
@@ -159,8 +159,8 @@
   .account-kicker { margin-bottom: 12px; font-size: 9px; }
   .account-story h1 { font-size: clamp(43px, 8vw, 64px); margin-bottom: 13px; }
   .account-story-content > p { font-size: 12px; line-height: 1.5; max-width: 240px; }
-  .account-brody-stage { position: absolute; right: -10px; bottom: 0; width: 48%; height: 260px; min-height: 0; overflow: hidden; }
-  .account-brody { position: absolute; width: 230px; max-height: none; bottom: -72px; margin: 0; }
+  .account-brody-stage { position: absolute; right: 0; bottom: 0; width: 48%; height: 260px; min-height: 0; overflow: hidden; }
+  .account-brody { position: absolute; width: min(230px, 100%); max-height: none; bottom: 0; margin: 0; }
   .account-speech { top: 6px; left: 0; font-size: 11px; padding: 9px 10px; }
   .account-story-footer { margin-top: auto; width: 56%; padding: 12px 0 17px; font-size: 9px; }
   .account-story-footer span:last-child { display: none; }
@@ -172,8 +172,8 @@
   .account-story { min-height: 335px; }
   .account-story-content { margin-top: 33px; }
   .account-story h1 { font-size: 43px; }
-  .account-brody-stage { right: -24px; height: 225px; }
-  .account-brody { width: 200px; bottom: -68px; }
+  .account-brody-stage { right: 0; height: 225px; }
+  .account-brody { width: 185px; bottom: 0; }
   .account-speech { left: -22px; }
   .account-content h2 { font-size: 39px; }
   .account-code-row { flex-wrap: wrap; }

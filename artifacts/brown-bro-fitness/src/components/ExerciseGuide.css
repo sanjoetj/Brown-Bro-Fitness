@@ -1,0 +1,554 @@
+.exercise-guide.exercise-guide-clear {
+  container: exercise-guide-clear / inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  margin: 16px auto 8px;
+  padding: 20px;
+  border: 1px solid #e5d2b9;
+  border-radius: 22px;
+  background: #fff9ee;
+  box-shadow: 0 14px 34px rgba(73, 48, 37, .08), 0 2px 8px rgba(73, 48, 37, .035);
+}
+
+.exercise-guide-clear *,
+.exercise-guide-clear *::before,
+.exercise-guide-clear *::after {
+  box-sizing: border-box;
+}
+
+.exercise-guide-clear .exercise-guide-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 16px;
+}
+
+.exercise-guide-clear .variant-clear-heading {
+  min-width: 0;
+}
+
+.exercise-guide-clear .variant-clear-heading .eyebrow {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.exercise-guide-clear .variant-clear-heading h1 {
+  margin: 0;
+  max-width: 620px;
+  color: var(--ink);
+  font: 700 clamp(22px, 3vw, 30px)/1.08 'Bricolage Grotesque', sans-serif;
+  letter-spacing: -.035em;
+}
+
+.exercise-guide-clear .variant-clear-heading p {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.exercise-guide-clear .guide-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  flex: 0 0 auto;
+  border: 1px solid #d7bea0;
+  border-radius: 999px;
+  padding: 0 15px;
+  color: #fff9ee;
+  background: var(--coffee);
+  font-size: 12px;
+  font-weight: 800;
+  transition: background .18s ease, transform .18s ease;
+}
+
+.exercise-guide-clear .guide-play:hover {
+  border-color: var(--rust);
+  color: #fff9ee;
+  background: var(--rust);
+  transform: translateY(-1px);
+}
+
+.exercise-guide-clear .guide-play:focus-visible,
+.exercise-guide-clear .guide-step:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.exercise-guide-clear .clear-guide-body {
+  display: grid;
+  gap: 12px;
+}
+
+.exercise-guide-clear .clear-guide-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(230px, .88fr);
+  min-height: 270px;
+  overflow: hidden;
+  border: 1px solid #e8d6bd;
+  border-radius: 18px;
+  background: #f4e8d6;
+}
+
+.exercise-guide-clear .clear-guide-visual {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 270px;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 73% 21%, rgba(241, 190, 99, .36), transparent 28%),
+    linear-gradient(135deg, #f8eddb, #eddbc1);
+}
+
+.exercise-guide-clear .clear-guide-visual::before {
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  width: 188px;
+  height: 188px;
+  border: 1px solid rgba(182, 85, 45, .16);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.exercise-guide-clear .clear-guide-visual::after {
+  position: absolute;
+  top: 20%;
+  right: 19%;
+  width: 148px;
+  height: 148px;
+  border: 1px dashed rgba(182, 85, 45, .17);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.exercise-guide-clear .clear-guide-visual .exercise-figure {
+  z-index: 1;
+  display: block;
+  width: min(92%, 340px);
+  height: 242px;
+  overflow: visible;
+  filter: drop-shadow(0 8px 4px rgba(73, 48, 37, .08));
+  animation: exercise-guide-figure-in .38s ease-out both;
+}
+
+.exercise-guide-clear .clear-visual-label,
+.exercise-guide-clear .clear-visual-step {
+  position: absolute;
+  z-index: 2;
+  color: var(--coffee);
+  font: 700 9px var(--app-font-mono);
+  letter-spacing: .12em;
+}
+
+.exercise-guide-clear .clear-visual-label {
+  top: 15px;
+  left: 16px;
+  padding: 7px 9px;
+  border: 1px solid rgba(73, 48, 37, .15);
+  border-radius: 5px;
+  background: rgba(255, 249, 238, .78);
+  font-size: 8px;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+.exercise-guide-clear .clear-visual-step {
+  right: 16px;
+  bottom: 13px;
+  color: var(--sub);
+}
+
+.exercise-guide-clear .clear-guide-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+  background: #fff9ee;
+}
+
+.exercise-guide-clear .clear-step-kicker {
+  color: var(--rust);
+  font: 700 10px var(--app-font-mono);
+  letter-spacing: .14em;
+}
+
+.exercise-guide-clear .clear-guide-copy h2 {
+  max-width: 300px;
+  margin: 12px 0 8px;
+  color: var(--ink);
+  font: 700 clamp(27px, 3.5vw, 40px)/.98 'Bricolage Grotesque', sans-serif;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+
+.exercise-guide-clear .clear-guide-copy > p {
+  max-width: 285px;
+  margin: 0;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.exercise-guide-clear .clear-cue {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #ecdfce;
+  color: var(--coffee);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.exercise-guide-clear .clear-cue-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--rust);
+  box-shadow: 0 0 0 4px rgba(182, 85, 45, .11);
+}
+
+.exercise-guide-clear .clear-step-selector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.exercise-guide-clear .guide-step {
+  display: grid;
+  min-width: 0;
+  min-height: 54px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid #e8d8c5;
+  border-radius: 12px;
+  color: var(--ink);
+  background: #fffaf2;
+  text-align: left;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.exercise-guide-clear .guide-step:hover {
+  transform: translateY(-1px);
+  border-color: #c28a57;
+  color: var(--ink);
+}
+
+.exercise-guide-clear .guide-step.active {
+  border-color: var(--rust);
+  color: var(--ink);
+  background: #fff2df;
+  box-shadow: inset 3px 0 0 var(--rust);
+}
+
+.exercise-guide-clear .guide-step-number {
+  display: block;
+  margin: 0;
+  color: var(--rust);
+  font: 700 11px var(--app-font-mono);
+}
+
+.exercise-guide-clear .clear-selector-title {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.exercise-guide-clear .clear-selector-marker {
+  color: #a38c77;
+  font: 700 8px var(--app-font-mono);
+  letter-spacing: .08em;
+}
+
+.exercise-guide-clear .guide-step.active .clear-selector-marker {
+  color: var(--rust);
+}
+
+.exercise-guide-clear .guide-disclaimer {
+  margin: 11px 2px 0;
+  color: var(--sub);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+@keyframes exercise-guide-figure-in {
+  from { opacity: .62; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@container exercise-guide-clear (max-width: 620px) {
+  .exercise-guide-clear .exercise-guide-header {
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .exercise-guide-clear .variant-clear-heading h1 {
+    font-size: clamp(20px, 5cqi, 27px);
+  }
+
+  .exercise-guide-clear .variant-clear-heading p {
+    font-size: 12px;
+  }
+
+  .exercise-guide-clear .clear-guide-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .exercise-guide-clear .clear-guide-visual {
+    min-height: 210px;
+  }
+
+  .exercise-guide-clear .clear-guide-visual .exercise-figure {
+    width: min(82%, 280px);
+    height: 190px;
+  }
+
+  .exercise-guide-clear .clear-guide-copy {
+    padding: 15px 17px 16px;
+  }
+
+  .exercise-guide-clear .clear-guide-copy h2 {
+    margin: 7px 0 5px;
+    font-size: clamp(25px, 6cqi, 32px);
+  }
+
+  .exercise-guide-clear .clear-guide-copy > p {
+    font-size: 13px;
+  }
+
+  .exercise-guide-clear .clear-cue {
+    margin-top: 11px;
+    padding-top: 9px;
+  }
+}
+
+@container exercise-guide-clear (max-width: 410px) {
+  .exercise-guide.exercise-guide-clear {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .exercise-guide-clear .exercise-guide-header {
+    gap: 8px;
+  }
+
+  .exercise-guide-clear .variant-clear-heading h1 {
+    font-size: 20px;
+  }
+
+  .exercise-guide-clear .variant-clear-heading p {
+    font-size: 11px;
+  }
+
+  .exercise-guide.exercise-guide-clear .guide-play {
+    width: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+  }
+
+  .exercise-guide-clear .guide-play span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .exercise-guide-clear .clear-guide-visual {
+    min-height: 165px;
+  }
+
+  .exercise-guide-clear .clear-guide-visual .exercise-figure {
+    height: 152px;
+  }
+
+  .exercise-guide-clear .clear-guide-visual::before {
+    width: 130px;
+    height: 130px;
+  }
+
+  .exercise-guide-clear .clear-guide-visual::after {
+    width: 102px;
+    height: 102px;
+  }
+
+  .exercise-guide-clear .clear-guide-copy {
+    padding: 12px 13px;
+  }
+
+  .exercise-guide-clear .clear-guide-copy h2 {
+    font-size: 25px;
+  }
+
+  .exercise-guide-clear .clear-cue {
+    font-size: 10px;
+  }
+
+  .exercise-guide-clear .clear-step-selector {
+    gap: 5px;
+  }
+
+  .exercise-guide-clear .guide-step {
+    min-height: 46px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 5px;
+    padding: 6px 7px;
+    border-radius: 9px;
+  }
+
+  .exercise-guide-clear .clear-selector-title {
+    font-size: 10px;
+  }
+
+  .exercise-guide-clear .clear-selector-marker {
+    display: none;
+  }
+
+  .exercise-guide-clear .guide-disclaimer {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 767px) {
+  .guided-session-page .exercise-guide.exercise-guide-clear {
+    margin: 8px 0 7px;
+    padding: 12px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .exercise-guide-header {
+    margin-bottom: 10px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .variant-clear-heading .eyebrow {
+    font-size: 9px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .variant-clear-heading p {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .guide-play {
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 10px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .clear-guide-visual {
+    min-height: 150px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .clear-guide-visual .exercise-figure {
+    height: 138px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .clear-guide-copy {
+    padding: 10px 12px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .clear-guide-copy h2 {
+    margin: 5px 0 4px;
+    font-size: 24px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .clear-guide-copy > p {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .clear-cue {
+    margin-top: 7px;
+    padding-top: 7px;
+    font-size: 9px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .guide-step {
+    min-height: 42px;
+    padding: 5px 7px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .guide-disclaimer {
+    display: block;
+    margin-top: 7px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 390px) {
+  .guided-session-page .exercise-guide.exercise-guide-clear {
+    padding: 9px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .clear-guide-visual {
+    min-height: 132px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .clear-guide-visual .exercise-figure {
+    height: 122px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .clear-guide-copy {
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 740px) {
+  .guided-session-page .exercise-guide.exercise-guide-clear {
+    margin: 5px 0 4px;
+    padding: 8px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .clear-guide-visual {
+    min-height: 120px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .clear-guide-visual .exercise-figure {
+    height: 110px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .clear-guide-copy {
+    padding: 7px 10px;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .clear-cue {
+    display: none;
+  }
+
+  .guided-session-page .exercise-guide.exercise-guide-clear .guide-disclaimer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exercise-guide-clear *,
+  .exercise-guide-clear *::before,
+  .exercise-guide-clear *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
