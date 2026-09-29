@@ -1,1 +1,2 @@
 - [Member code recovery boundary](member-code-recovery.md) — Email identifies a member but is not verified; lost codes need a verified recovery channel.
+- [Brody's reference silhouette](brody-reference.md) — Match the user's Blue Bro bodybuilder reference for prominent mascot art, not the earlier childlike proportions.

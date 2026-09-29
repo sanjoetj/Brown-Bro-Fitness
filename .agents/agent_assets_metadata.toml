@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "mPDsJrkO9nZqjwaD1FTaD"
+uri = "file://artifacts/brown-bro-fitness/public/brody-hero.png"
+type = "image"
+title = "New Brown Bro hero artwork"
+description = "Transparent muscular mascot adapted from your Blue Bro reference."
+logical_id = "c6284fbd-9cf7-4ce4-b888-93ff7f05d527"
+content_hash = "sha256:975662f49740c922c9f40b5865a3df13fe6671c352f78af2cb43cffa35152ef0"
+size = 712464
+mtime_ms = 1790676034315
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:303a0f2c-060c-4319-975c-da910f6db7ea/c6284fbd-9cf7-4ce4-b888-93ff7f05d527/d30e0381-1f1b-4d7c-89fd-dddc1b270b04"
+storage_version_token = "1790676195495816"
+content_type = "image/png"

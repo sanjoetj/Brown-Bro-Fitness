@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'wouter';
 import { AlertCircle, ArrowRight, Check, Clipboard, Dumbbell, Eye, EyeOff, LockKeyhole, RotateCcw } from 'lucide-react';
-import { Brody } from '../components/Brody';
+import { BrodyHero } from '../components/BrodyHero';
 import './Account.css';
 
 export type AccountPageProps = {
@@ -153,7 +153,7 @@ export default function AccountPage({ account, legacyAvailable, register, login,
         </div>
         <div className="account-brody-stage" aria-hidden="true">
           <span className="account-speech">You got this.</span>
-          <Brody className="account-brody" pose="wave" />
+          <BrodyHero className="account-brody" />
         </div>
         <div className="account-story-footer"><span>ONE GOOD DAY AT A TIME.</span><span>COACHED BY BRODY / BUILT FOR YOU</span></div>
       </section>

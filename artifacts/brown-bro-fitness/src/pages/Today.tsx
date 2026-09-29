@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Clock3, Pause, Play, RotateCcw, Sparkles, Timer, X } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 import { Brody } from '../components/Brody';
+import { BrodyHero } from '../components/BrodyHero';
 import { ExerciseGuide } from '../components/ExerciseGuide';
 import { WorkoutVisualGuide } from '../components/WorkoutVisualGuide';
 import { SectionHeading } from '../components/Shell';
@@ -10,12 +11,12 @@ import { dayIndex, dateForDay, getPlan, getStats, localDate, WEEKDAYS, type Sess
 
 function RestDay({name}:{name:string}) {
   return <div className="animate-in"><div className="page-intro"><span className="eyebrow">YOUR SPACE / TODAY</span><h1>Hey, {name}.</h1><p>Even the strongest routines make room to breathe.</p></div>
-    <section className="hero"><div className="hero-copy"><span className="eyebrow">A NOTE FROM BRODY</span><h2>Rest is part<br/>of the plan.</h2><p>Take a walk, stretch out, or put your feet up. Showing up again starts with recovering today.</p><Link href="/plan" className="button light" data-testid="link-view-plan">See your week <ArrowRight size={17}/></Link></div><Brody className="hero-mascot" pose="rest"/></section>
+    <section className="hero"><div className="hero-copy"><span className="eyebrow">A NOTE FROM BRODY</span><h2>Rest is part<br/>of the plan.</h2><p>Take a walk, stretch out, or put your feet up. Showing up again starts with recovering today.</p><Link href="/plan" className="button light" data-testid="link-view-plan">See your week <ArrowRight size={17}/></Link></div><BrodyHero className="hero-mascot"/></section>
     <SectionHeading title="Your week" href="/plan" label="Full plan"/>
   </div>;
 }
 function FinishedToday({workout}:{workout:Workout}) {
-  return <div className="animate-in"><div className="page-intro"><span className="eyebrow">SESSION COMPLETE</span><h1>That was all you.</h1><p>One more day of showing yourself what you can do.</p></div><section className="hero"><div className="hero-copy"><span className="eyebrow">BRODY SAYS</span><h2>Look at you<br/>showing up.</h2><p>{workout.title} is in the books. Enjoy that feeling—you earned every bit of it.</p><Link href="/progress" className="button light" data-testid="link-progress-after-workout">See your progress <ArrowRight size={17}/></Link></div><Brody className="hero-mascot" pose="cheer"/></section></div>;
+  return <div className="animate-in"><div className="page-intro"><span className="eyebrow">SESSION COMPLETE</span><h1>That was all you.</h1><p>One more day of showing yourself what you can do.</p></div><section className="hero"><div className="hero-copy"><span className="eyebrow">BRODY SAYS</span><h2>Look at you<br/>showing up.</h2><p>{workout.title} is in the books. Enjoy that feeling—you earned every bit of it.</p><Link href="/progress" className="button light" data-testid="link-progress-after-workout">See your progress <ArrowRight size={17}/></Link></div><BrodyHero className="hero-mascot"/></section></div>;
 }
 export default function Today() {
   const [location] = useLocation();
@@ -99,7 +100,7 @@ export default function Today() {
     </div>;
   }
   return <div className="animate-in"><div className="page-intro"><span className="eyebrow">YOUR SPACE / {selectedDay===today?'TODAY':WEEKDAYS[selectedDay].toUpperCase()}</span><h1>{selectedDay===today?`Let's go, ${preferences!.name}.`:`${WEEKDAYS[selectedDay]} looks good.`}</h1><p>Your plan is ready. No pressure to be perfect—just show up as you are.</p></div>
-    <section className="hero"><div className="hero-copy"><span className="eyebrow">{selectedDay===today?"TODAY'S WORKOUT":`${WEEKDAYS[selectedDay].toUpperCase()} WORKOUT`}</span><h2>{workout.title}.</h2><p>{workout.focus} {workout.duration} minutes, all yours.</p><button className="button light" onClick={()=>void start()} disabled={saving} data-testid="button-start-workout">{saving?'Saving…':currentSession?'Pick up where I left off':'Start workout'} <ArrowRight size={18}/></button><a className="hero-guide-link" href="#visual-guide" data-testid="link-visual-guide">See the visual guide <ArrowRight size={15}/></a></div><Brody className="hero-mascot" pose="wave"/></section>
+    <section className="hero"><div className="hero-copy"><span className="eyebrow">{selectedDay===today?"TODAY'S WORKOUT":`${WEEKDAYS[selectedDay].toUpperCase()} WORKOUT`}</span><h2>{workout.title}.</h2><p>{workout.focus} {workout.duration} minutes, all yours.</p><button className="button light" onClick={()=>void start()} disabled={saving} data-testid="button-start-workout">{saving?'Saving…':currentSession?'Pick up where I left off':'Start workout'} <ArrowRight size={18}/></button><a className="hero-guide-link" href="#visual-guide" data-testid="link-visual-guide">See the visual guide <ArrowRight size={15}/></a></div><BrodyHero className="hero-mascot"/></section>
     <WorkoutVisualGuide key={selectedDay} exercises={workout.exercises} id="visual-guide"/>
     <SectionHeading title="The week ahead" href="/plan" label="See full plan"/><div className="week-strip">{plan.map((item,i)=><Link key={i} href="/plan" className={`week-day ${i===today?'today':''} ${!item?'rest':''}`} data-testid={`link-week-day-${i}`}><span>{WEEKDAYS[i].slice(0,3).toUpperCase()}</span><strong>{dateForDay(i).getDate()}</strong><div className="week-dot"/></Link>)}</div>
     <div className="today-lower"><div><SectionHeading title="What we're doing"/><div className="card routine-preview">{workout.exercises.map((move,i)=><div className="routine-row" key={i}><span className="exercise-number">{String(i+1).padStart(2,'0')}</span><div><strong>{move.name}</strong><small>{move.sets} sets · {move.reps}</small></div><ArrowRight className="arrow" size={16}/></div>)}</div></div><div><SectionHeading title="A little reminder"/><div className="coach-card"><span className="eyebrow">FROM BRODY</span><p>{stats.streak>0?`${stats.streak} day streak. Keep showing up for you.`:'You do not need to be ready. You just need to begin.'}</p><Brody className="mini-brody" pose="cheer"/></div></div></div>
