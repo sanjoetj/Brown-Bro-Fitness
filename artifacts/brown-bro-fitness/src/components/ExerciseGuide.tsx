@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
+import { BrodyFigure } from './BrodyFigure';
 import './ExerciseGuide.css';
 
 type Point = readonly [number, number];
@@ -253,12 +254,12 @@ const POSES: Record<PoseName, Pose> = {
     [44, 68], [40, 84], [56, 68], [60, 84],
   ),
   superman: pose(
-    [15, 62], [28, 64], [54, 66], [25, 54], [20, 45], [38, 55], [43, 48],
-    [65, 67], [78, 69], [72, 68], [86, 70],
+    [15, 77], [28, 78], [55, 79], [16, 81], [3, 82], [23, 75], [8, 74],
+    [67, 80], [80, 82], [74, 79], [88, 80],
   ),
   supermanLift: pose(
-    [15, 53], [28, 56], [54, 63], [24, 44], [19, 34], [38, 47], [43, 38],
-    [65, 61], [78, 49], [72, 62], [86, 52],
+    [15, 65], [28, 71], [55, 78], [15, 69], [3, 63], [23, 65], [8, 59],
+    [68, 74], [80, 65], [75, 75], [87, 66],
   ),
   allFours: pose(
     [24, 29], [37, 43], [61, 49], [29, 51], [24, 61], [45, 51], [52, 60],
@@ -936,15 +937,6 @@ function getGuide(name: string): Guide {
   return guides.core;
 }
 
-function Segment({ from, to, width = 5 }: { from: Point; to: Point; width?: number }) {
-  return (
-    <>
-      <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke="#593923" strokeWidth={width + 2} strokeLinecap="round" />
-      <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke="#A9673D" strokeWidth={width} strokeLinecap="round" />
-    </>
-  );
-}
-
 function EquipmentDrawing({ family, poseName }: { family: GuideFamily; poseName: PoseName }) {
   const metal = '#80664e';
   const softMetal = '#b99c7d';
@@ -1090,36 +1082,17 @@ function EquipmentDrawing({ family, poseName }: { family: GuideFamily; poseName:
 function FormFigure({ name, poseName, family }: { name: string; poseName: PoseName; family: GuideFamily }) {
   const p = POSES[poseName];
   const hasSingleWeight = /weighted dead bugs|dumbbell twists/i.test(name);
-  const hasHandWeights = /dumbbell|weighted|weight|farmer|goblet|romanian deadlift/i.test(name)
+  const hasHandWeights = /\b(?:dumbbell|weighted|weights?|farmer|goblet|romanian deadlift)\b/i.test(name)
     && !/weighted dead bugs|dumbbell twists|plank dumbbell drag|suitcase hold/i.test(name);
   const isBarbell = /barbell/i.test(name);
   const isGoblet = /goblet/i.test(name);
   return (
-    <svg className="exercise-figure" viewBox="0 0 100 100" role="img" aria-label={`${name} schematic form illustration`}>
-      <title>{name} schematic movement position</title>
+    <svg className="exercise-figure" viewBox="0 0 100 100" role="img" aria-label={`${name} Brody form illustration`}>
+      <title>{name} Brody movement position</title>
       <path d="M8 91H92" stroke="#BD9B77" strokeWidth="2" strokeLinecap="round" />
       <circle cx="80" cy="22" r="19" fill="#F5D7A7" opacity=".42" />
       <EquipmentDrawing family={family} poseName={poseName} />
-      <Segment from={p.shoulder} to={p.hip} width={13} />
-      <path
-        d={`M${p.shoulder[0] - 6} ${p.shoulder[1]} L${p.shoulder[0] + 6} ${p.shoulder[1]} L${p.hip[0] + 6} ${p.hip[1]} L${p.hip[0] - 6} ${p.hip[1]} Z`}
-        fill="#D99B4E"
-        stroke="#593923"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <Segment from={p.shoulder} to={p.leftElbow} />
-      <Segment from={p.leftElbow} to={p.leftHand} />
-      <Segment from={p.shoulder} to={p.rightElbow} />
-      <Segment from={p.rightElbow} to={p.rightHand} />
-      <Segment from={p.hip} to={p.leftKnee} width={6} />
-      <Segment from={p.leftKnee} to={p.leftFoot} width={6} />
-      <Segment from={p.hip} to={p.rightKnee} width={6} />
-      <Segment from={p.rightKnee} to={p.rightFoot} width={6} />
-      <line x1={p.leftFoot[0]} y1={p.leftFoot[1]} x2={p.leftFoot[0] + 8} y2={p.leftFoot[1]} stroke="#302522" strokeWidth="4" strokeLinecap="round" />
-      <line x1={p.rightFoot[0] - 8} y1={p.rightFoot[1]} x2={p.rightFoot[0]} y2={p.rightFoot[1]} stroke="#302522" strokeWidth="4" strokeLinecap="round" />
-      <line x1={p.head[0]} y1={p.head[1] + 7} x2={p.shoulder[0]} y2={p.shoulder[1] - 5} stroke="#593923" strokeWidth="5" strokeLinecap="round" />
-      <circle cx={p.head[0]} cy={p.head[1]} r="7" fill="#A9673D" stroke="#593923" strokeWidth="2" />
+      <BrodyFigure pose={p} poseName={poseName} />
       {hasSingleWeight && (
         <g>
           <path d="M43 51H57" stroke="#493025" strokeWidth="2.5" strokeLinecap="round" />
@@ -1217,7 +1190,7 @@ export function ExerciseGuide({ name }: { name: string }) {
       <div className="clear-guide-body">
         <div className="clear-guide-hero" aria-live="polite" aria-atomic="true">
           <div className="clear-guide-visual">
-            <span className="clear-visual-label">SCHEMATIC · FORM GUIDE</span>
+            <span className="clear-visual-label">BRODY · MOVEMENT GUIDE</span>
             <span className="clear-floor-mark" aria-hidden="true" />
             <FormFigure name={name} poseName={guide.steps[activeStep].pose} family={guide.family} />
             <span className="clear-visual-step">{String(activeStep + 1).padStart(2, '0')} / 03</span>

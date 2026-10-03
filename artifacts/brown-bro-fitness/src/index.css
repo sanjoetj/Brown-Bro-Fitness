@@ -404,4 +404,8 @@ h3 { font-size:22px; line-height:1.12; }
   .guided-session-page .session-cue { display:none; }
 }
 @media(max-width:390px) { .hero-copy { max-width:70%; } .hero-mascot { width:172px; right:0; bottom:0; } .hero h2 { font-size:34px; } .choice { padding:13px; } .choice.selected { padding:12.5px; } }
+@media(max-width:767px) {
+  .workout-move-picker { flex-wrap:wrap; overflow:visible; }
+  .workout-move-option { flex:1 1 calc(50% - 4px); min-width:0; max-width:none; white-space:normal; }
+}
 @media(prefers-reduced-motion:reduce) { *,*:before,*:after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
