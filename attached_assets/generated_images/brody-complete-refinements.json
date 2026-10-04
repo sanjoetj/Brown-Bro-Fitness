@@ -1,0 +1,46 @@
+[
+  {
+    "key": "bridge",
+    "path": "attached_assets/generated_images/brody-complete-refined-bridge.png"
+  },
+  {
+    "key": "hinge",
+    "path": "attached_assets/generated_images/brody-complete-refined-hinge.png"
+  },
+  {
+    "key": "deadBug",
+    "path": "attached_assets/generated_images/brody-complete-refined-deadBug.png"
+  },
+  {
+    "key": "row",
+    "path": "attached_assets/generated_images/brody-complete-refined-row.png"
+  },
+  {
+    "key": "curl",
+    "path": "attached_assets/generated_images/brody-complete-refined-curl.png"
+  },
+  {
+    "key": "weightedDeadBug",
+    "path": "attached_assets/generated_images/brody-complete-refined-weightedDeadBug.png"
+  },
+  {
+    "key": "plankDrag",
+    "path": "attached_assets/generated_images/brody-complete-refined-plankDrag.png"
+  },
+  {
+    "key": "latPulldown",
+    "path": "attached_assets/generated_images/brody-complete-refined-latPulldown.png"
+  },
+  {
+    "key": "pallof",
+    "path": "attached_assets/generated_images/brody-complete-refined-pallof.png"
+  },
+  {
+    "key": "cableCrunch",
+    "path": "attached_assets/generated_images/brody-complete-refined-cableCrunch.png"
+  },
+  {
+    "key": "calf",
+    "path": "attached_assets/generated_images/brody-complete-refined-calf.png"
+  }
+]

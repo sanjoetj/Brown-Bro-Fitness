@@ -1,0 +1,130 @@
+[
+  {
+    "groups": [
+      "squat",
+      "push",
+      "superman"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-basic.png"
+  },
+  {
+    "groups": [
+      "birdDog",
+      "bridge",
+      "sidePlank"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-02.png"
+  },
+  {
+    "groups": [
+      "lunge",
+      "hinge",
+      "calf"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-03.png"
+  },
+  {
+    "groups": [
+      "deadBug",
+      "forearmPlank",
+      "plank"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-04.png"
+  },
+  {
+    "groups": [
+      "highKnees",
+      "stepJacks",
+      "mountainClimber"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-05.png"
+  },
+  {
+    "groups": [
+      "skater",
+      "inclinePushUp",
+      "tricepDip"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-06.png"
+  },
+  {
+    "groups": [
+      "gobletSquat",
+      "weightedLunge",
+      "weightedHinge"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-07.png"
+  },
+  {
+    "groups": [
+      "floorPress",
+      "row",
+      "press"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-08.png"
+  },
+  {
+    "groups": [
+      "curl",
+      "carry",
+      "weightedCalf"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-09.png"
+  },
+  {
+    "groups": [
+      "squatToPress",
+      "weightedDeadBug",
+      "weightedTwist"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-10.png"
+  },
+  {
+    "groups": [
+      "plankDrag",
+      "suitcase",
+      "barbellSquat"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-11.png"
+  },
+  {
+    "groups": [
+      "legPress",
+      "chestPress",
+      "latPulldown"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-12.png"
+  },
+  {
+    "groups": [
+      "seatedCableRow",
+      "rower",
+      "bike"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-13.png"
+  },
+  {
+    "groups": [
+      "treadmill",
+      "seatedCalf",
+      "cableCrunch"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-14.png"
+  },
+  {
+    "groups": [
+      "pallof",
+      "hanging",
+      "twist"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-15.png"
+  },
+  {
+    "groups": [
+      "weightedSquat",
+      "barbellHinge",
+      "core"
+    ],
+    "path": "attached_assets/generated_images/brody-complete-16.png"
+  }
+]

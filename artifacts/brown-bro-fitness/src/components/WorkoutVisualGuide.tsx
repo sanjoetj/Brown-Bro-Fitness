@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { ExerciseGuide } from './ExerciseGuide';
-import type { Exercise } from '../lib/fitness';
+import type { Equipment, Exercise } from '../lib/fitness';
 
-export function WorkoutVisualGuide({ exercises, id }: { exercises: Exercise[]; id: string }) {
+export function WorkoutVisualGuide({ exercises, id, equipment }: { exercises: Exercise[]; id: string; equipment?: Equipment }) {
   const [selected, setSelected] = useState(0);
   const move = exercises[selected];
   if (!move) return null;
@@ -37,7 +37,7 @@ export function WorkoutVisualGuide({ exercises, id }: { exercises: Exercise[]; i
           <p>{move.description}</p>
           <span>{move.sets} sets · {move.reps}</span>
         </div>
-        <ExerciseGuide name={move.name} />
+        <ExerciseGuide name={move.name} equipment={equipment} />
         <p className="workout-visual-cue"><strong>Form tip</strong> {move.cue}</p>
       </div>
     </section>

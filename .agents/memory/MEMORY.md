@@ -1,2 +1,2 @@
 - [Member code recovery boundary](member-code-recovery.md) — Email identifies a member but is not verified; lost codes need a verified recovery channel.
-- [Brody's reference silhouette](brody-reference.md) — Use the same muscular masked identity in the hero, exercise poses, and coach art; do not substitute schematic or childlike figures.
+- [Brody's reference silhouette](brody-reference.md) — Keep his muscular masked identity; use intact exercise drawings, never stretched or assembled body-part sprites.
